@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; color: #333; }
+    .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #4f46e5; padding-bottom: 20px; }
+    .header h1 { color: #4f46e5; margin: 0; }
+    .header .date { color: #6b7280; }
+    .section { margin-bottom: 30px; }
+    .section h2 { color: #4f46e5; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
+    .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .field { background: #f9fafb; padding: 15px; border-radius: 8px; }
+    .field-name { font-weight: bold; margin-bottom: 5px; }
+    .field-value { font-size: 1.2em; color: #1f2937; }
+    .field-unit { color: #6b7280; font-size: 0.9em; }
+    .classification { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>{{title}}</h1>
+    <div class="date">Generated on: {{date}}</div>
+  </div>
+
+  {{#each sections}}
+  <div class="section">
+    <h2>{{this.title}}</h2>
+    <div class="grid grid-{{this.columns}}">
+      {{#each this.fields}}
+      <div class="field">
+        <div class="field-name">{{this.name}}</div>
+        <div class="field-value">
+          {{this.value}}
+          {{#if this.unit}}<span class="field-unit">{{this.unit}}</span>{{/if}}
+          {{#if this.classification}}
+          <span class="classification" style="background-color: {{this.color}}; color: white;">
+            {{this.classification}}
+          </span>
+          {{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/each}}
+</body>
+</html>
